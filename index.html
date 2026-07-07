@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hitman Lover | Adarsh Kumar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(-45deg,#001f3f,#004e92,#000428,#005bea);background-size:400% 400%;animation:bg 10s ease infinite;padding:30px}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.card{width:420px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:25px;border-radius:20px;text-align:center;color:#fff;box-shadow:0 0 25px cyan}
+.photo{width:260px;height:260px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 0 20px cyan}
+#datetime,#clock{margin-top:12px;color:#00ffff;font-weight:bold}
+#clock{font-size:28px}
+button,#musicBtn{margin-top:15px;padding:10px 20px;border:none;border-radius:30px;background:#00bfff;color:#fff;cursor:pointer}
+#musicBtn{position:fixed;top:20px;right:20px}
+footer{margin-top:20px}
+</style></head><body>
+<button id="musicBtn" onclick="toggleMusic()">🎵 Music OFF</button>
+<div class="card">
+<img src="photo.jpeg" class="photo">
+<h1>🏏 HITMAN LOVER</h1>
+<h2>Rohit Sharma ❤️ KL Rahul</h2>
+<p>Welcome to my Cricket Fan Website.<br>My Name is <b>Adarsh Kumar</b>.</p>
+<button onclick="alert('🏏 Welcome Adarsh Kumar ❤️')">Click Me</button>
+<div id="datetime"></div><div id="clock"></div>
+<footer>Made with ❤️ by Adarsh Kumar</footer>
+</div>
+<audio id="bgmusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+<script>
+function update(){const n=new Date();datetime.innerHTML=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});clock.innerHTML=n.toLocaleTimeString('en-IN')}
+setInterval(update,1000);update();
+let playing=false,music=document.getElementById('bgmusic'),btn=document.getElementById('musicBtn');
+function toggleMusic(){if(playing){music.pause();btn.innerHTML='🎵 Music OFF';}else{music.play();btn.innerHTML='🔇 Music ON';}playing=!playing;}
+</script></body></html>
